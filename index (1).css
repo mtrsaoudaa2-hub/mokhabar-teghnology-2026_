@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cairo: 'Cairo', sans-serif;
+
+  /* HSL Values for space-separated syntax */
+  --background: 210 33% 97%; /* #f4f7fb */
+  --foreground: 0 0% 13%;    /* #222222 */
+
+  --primary: 215 50% 23%;     /* Deep Blue for leadership/trust */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 38 92% 50%;    /* Gold/Amber for invention/spark */
+  --secondary-foreground: 0 0% 13%;
+
+  --muted: 210 20% 90%;
+  --muted-foreground: 215 15% 40%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 13%;
+
+  --border: 210 20% 88%;
+  --input: 210 20% 88%;
+  --ring: 215 50% 23%;
+
+  --radius: 1rem;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-cairo);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cairo);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .rtl-grid {
+    direction: rtl;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80;
+  }
+}
